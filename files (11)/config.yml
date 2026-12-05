@@ -1,0 +1,68 @@
+# SkyOps 1.0.7 — движение дронов и обновление FallingBlock-моделей происходят каждый серверный тик.
+# Все объекты являются внутриигровыми сущностями Minecraft.
+
+general:
+  max-active-drones: 4
+  cooldown-seconds: 5
+
+fpv:
+  # Ручная скорость spectator-камеры: 0.05 - 1.0
+  manual-fly-speed: 0.16
+  # Старый ключ оставлен для совместимости с конфигами 1.0.0.
+  speed: 0.16
+  max-range: 140.0
+  explosion-power: 2.5
+  block-radius: 2
+
+shahed:
+  # Скорость автопилота в блоках за тик: 0.1 - 2.0
+  speed: 0.62
+  # Скорость ручного управления оператором: 0.05 - 1.0
+  manual-fly-speed: 0.14
+  # Максимальный поворот носа за один серверный тик.
+  turn-degrees-per-tick: 8.0
+  max-range: 360.0
+  explosion-power: 4.0
+  block-radius: 4
+
+control:
+  # Режимы по умолчанию: precise сохраняет текущую скорость, free летит быстрее.
+  fpv-default-mode: precise
+  shahed-default-mode: precise
+  free-speed-multiplier: 2.0
+
+models:
+  enabled: true
+  # Все составные части FallingBlock перемещаются каждый тик.
+  # Материалы составных моделей. Можно менять на любые существующие блоки.
+  fpv-body: BLACK_CONCRETE
+  fpv-detail: LIGHT_GRAY_CONCRETE
+  fpv-rotor: IRON_BLOCK
+  shahed-body: GRAY_CONCRETE
+  shahed-nose: YELLOW_CONCRETE
+  shahed-wing: LIGHT_GRAY_CONCRETE
+
+explosion:
+  damage: true
+  # Разрушение выключено по умолчанию.
+  destroy-blocks: false
+  detonate-on-impact: true
+
+effects:
+  particles: true
+  sounds: true
+  flight-sounds: true
+  # Множитель громкости/дальности звука летящего дрона: 0.0 - 2.0
+  flight-volume: 1.0
+  # Интервал повторения звука в тиках (20 тиков = 1 секунда)
+  flight-interval-ticks: 10
+  # Звуки двигателей, эффект Доплера и звуки взрыва настраиваются в tuning.yml (секция sound).
+
+observation:
+  # Индивидуальная дальность отправки чанков наблюдателю (Paper API), в чанках.
+  view-distance-chunks: 16
+  # Расстояние камеры наблюдения позади модели, в блоках.
+  camera-distance-blocks: 3.2
+
+block-destruction:
+  blocks-per-tick: 180

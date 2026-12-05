@@ -1,0 +1,19 @@
+name: SkyOps
+version: 1.0.7
+main: ru.fanat.skyops.SkyOps
+api-version: '1.21'
+author: Fanat
+description: In-game FPV and Shahed simulation with per-tick position/model updates, detailed BlockDisplay models, layered Doppler sounds, free/precise piloting, staged explosion effects and configurable observer view distance.
+commands:
+  skyops:
+    description: SkyOps drone control.
+    usage: /skyops help
+    aliases: [drone]
+    permission: skyops.use
+permissions:
+  skyops.use:
+    description: Allows launching, piloting and observing drones.
+    default: op
+  skyops.admin:
+    description: Allows changing SkyOps settings and managing all drones.
+    default: op
