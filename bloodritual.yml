@@ -1,0 +1,233 @@
+name: '&#912929Кровавый Ритуал'
+
+lore:
+- '&7&oЗапрещенный ритуал древних магов'
+- ''
+- '&7Способность:'
+- '&9✔ Отбирает 3 сердца врага'
+- '&9✔ Ослабляет ближайших игроков'
+- ''
+- '&7Владелец получает:'
+- '&9Сила III &7(25 сек.)'
+- '&9Исцеление IV'
+- ''
+- '&7При использовании:'
+- '&cСлепота &7(10 сек.)'
+- '&cТошнота &7(10 сек.)'
+- '&cМедлительность III &7(5 сек.)'
+- ''
+- '&7Перезарядка: &e60 секунд'
+
+material: SUGAR
+
+glow: true
+disableStack: false
+
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+
+storeItemInfo: false
+unbreakable: false
+
+config_5: true
+config_update: true
+
+
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+
+
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+
+
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hidePotionEffects: false
+
+
+restrictions:
+  locked-in-inventory: false
+
+
+variables: {}
+
+
+activators:
+
+  activator0:
+
+    name: '&4Кровавый Ритуал'
+
+    option: PLAYER_RIGHT_CLICK
+
+    typeTarget: ONLY_AIR
+
+    usageModification: 0
+
+    cancelEvent: true
+
+    noActivatorRunIfTheEventIsCancelled: false
+
+    autoUpdateItem: true
+
+
+    cooldownFeatures:
+
+      cooldown: 60
+
+      displayCooldownMessage: true
+
+      cooldownMsg: '&4Кровавый Ритуал &7» &cПодождите &e%time_S% сек.'
+
+      pausePlaceholdersConditions: {}
+
+
+    globalCooldownFeatures:
+      cooldown: 0
+
+
+    otherEICooldowns: {}
+
+
+    requiredItems: {}
+
+    requiredExecutableItems: {}
+
+
+    requiredMagics: {}
+
+
+    detailedSlots:
+    - -1
+
+
+    playerCommands:
+
+    # забираем один ритуал
+
+    - ei take %player% bloodritual 1
+
+
+    # звук
+
+    - execute at %player% run playsound minecraft:entity.wither.spawn master @a ~ ~ ~ 1 0.5
+
+
+    # кровь
+
+    - execute at %player% run particle minecraft:dust 1 0 0 2 ~ ~0.2 ~ 1 1 1 0.2 200 force
+
+
+    # первый круг
+
+    - execute at %player% run particle minecraft:cloud ~3 ~0.1 ~0 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~2.1 ~0.1 ~2.1 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~3 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-2.1 ~0.1 ~2.1 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-3 ~0.1 ~0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-2.1 ~0.1 ~-2.1 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~-3 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~2.1 ~0.1 ~-2.1 0 0 0 0 3 force
+
+
+    - DELAYTICK 10
+
+
+    # второй круг
+
+    - execute at %player% run particle minecraft:cloud ~5 ~0.1 ~0 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~3.5 ~0.1 ~3.5 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~5 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-3.5 ~0.1 ~3.5 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-5 ~0.1 ~0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-3.5 ~0.1 ~-3.5 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~-5 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~3.5 ~0.1 ~-3.5 0 0 0 0 3 force
+
+
+    - DELAYTICK 10
+
+
+    # третий круг
+
+    - execute at %player% run particle minecraft:cloud ~7 ~0.1 ~0 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~4.9 ~0.1 ~4.9 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~7 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-4.9 ~0.1 ~4.9 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-7 ~0.1 ~0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~-4.9 ~0.1 ~-4.9 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~0 ~0.1 ~-7 0 0 0 0 3 force
+    - execute at %player% run particle minecraft:cloud ~4.9 ~0.1 ~-4.9 0 0 0 0 3 force
+
+
+    # вспышка
+
+    - execute at %player% run particle minecraft:heart ~ ~1 ~ 0 0 0 0 8 force
+
+
+    # бафф владельца
+
+    - effect give %player% minecraft:strength 25 2 true
+    - effect give %player% minecraft:instant_health 1 3 true
+
+
+    # враги вокруг
+
+    - execute at %player% run effect give @e[distance=2..8] minecraft:blindness 10 0 true
+    - execute at %player% run effect give @e[distance=2..8] minecraft:nausea 10 0 true
+    - execute at %player% run effect give @e[distance=2..8] minecraft:slowness 5 2 true
+    - execute at %player% run effect give @e[distance=2..8] minecraft:glowing 12 0 true
+
+
+    # урон врагам
+
+    - execute at %player% run effect give @e[distance=2..8] minecraft:instant_health 1 2 true
+
+
+
+    playerConditions:
+
+      ifPlayerHasExecutableItem:
+
+        0:
+
+          executableItemID: bloodritual
+
+          slot: -1
+
+
+    worldConditions: {}
+
+    itemConditions: {}
+
+    customConditions: {}
+
+    placeholdersConditions: {}
+
+    variablesModification: {}
+
+displayConditions:
+
+  playerConditions: {}
+
+  worldConditions: {}
+
+  itemConditions: {}
+
+  placeholdersConditions: {}
+
+  enableFeature: false
+
+
+attributes: {}

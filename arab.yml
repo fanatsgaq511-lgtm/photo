@@ -1,0 +1,107 @@
+name: '&#FEFFC0Арабская ночь'
+lore:
+- ''
+- '&7При нажатии ПКМ:'
+- '&9Левитация II &7(12 сек.)'
+- '&9Плавное падение &7(16 сек.)'
+material: AMETHYST_SHARD
+glow: true
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+storeItemInfo: false
+unbreakable: false
+config_5: true
+config_update: true
+onlyOwnerBlackListedActivators: []
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: true
+
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+
+enchantments: {}
+
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hidePotionEffects: false
+
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+
+restrictions:
+  locked-in-inventory: false
+
+variables: {}
+
+activators:
+  activator0:
+    name: '&6Арабская ночь'
+    option: PLAYER_RIGHT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    usageModification: 0
+    cancelEvent: true
+    noActivatorRunIfTheEventIsCancelled: false
+    silenceOutput: true
+    autoUpdateItem: true
+
+    cooldownFeatures:
+      cooldown: 45
+      cooldownMsg: '&#FEFFC0Арабская ночь &7» &fПодождите &#FEFFC0%time_S% сек.'
+      displayCooldownMessage: true
+      cancelEventIfInCooldown: true
+      pauseWhenOffline: false
+      pausePlaceholdersConditions: {}
+      enableVisualCooldown: false
+
+    globalCooldownFeatures:
+      cooldown: 0
+
+    otherEICooldowns: {}
+
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+
+    detailedSlots:
+    - -1
+
+    playerCommands:
+    - 'ei take %player% arab 1'
+    - 'execute at %player% run playsound minecraft:item.mace.smash_ground_heavy master %player_name% ~ ~ ~ 1 1'
+    - 'effect give %player% minecraft:levitation 12 1 true'
+    - 'effect give %player% minecraft:slow_falling 16 0 true'
+    - 'execute at %player% run particle minecraft:end_rod ~ ~1 ~ 0.5 0.8 0.5 0.02 50 force'
+
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    variablesModification: {}
+
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+
+attributes: {}

@@ -1,0 +1,127 @@
+name: '&#706D00&lС&#7E7B00&lи&#8C8800&lл&#9B9600&lа &#B7B100&lТ&#A5A000&lа&#948F00&lй&#827E00&lг&#706D00&lи'
+lore:
+- '&7&oЛегендарная реклама ГазПрома.'
+- '&7&oДает игроку силу Тайги.'
+- '&7&oСтарый артефакт.'
+- ''
+- '&7При нажатии SHIFT:'
+- '&9Сила V &7(10 сек.)'
+- '&9Сопротивление II &7(15 сек.)'
+- '&9Скорость II &7(10 сек.)'
+- ''
+- '&7Перезарядка: &e60 секунд'
+material: GREEN_DYE
+glow: true
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+storeItemInfo: false
+unbreakable: false
+config_5: true
+config_update: true
+onlyOwnerBlackListedActivators: []
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: true
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+enchantments: {}
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hideUsage: false
+  hideDestroys: false
+  hidePlacedOn: false
+  hidePotionEffects: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  locked-in-inventory: false
+variables: {}
+activators:
+  activator0:
+    name: '&2Сила Тайги'
+    option: PLAYER_RIGHT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    usageModification: 0
+    cancelEvent: true
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: true
+    cooldownFeatures:
+      cooldown: 60
+      cooldownMsg: '&#B7B100Сила Тайги &7» &cПодождите &#B7B100%time_S% сек.'
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - -1
+    playerCommands:
+    - ei take %player% silataigi 1
+    - execute at %player% run playsound minecraft:entity.illusioner.prepare_blindness
+      master @a ~ ~ ~ 1 1
+    - execute at %player% run particle minecraft:happy_villager ~ ~1 ~ 0.5 0.5 0.5
+      0.05 80 force
+    - execute at %player% run particle minecraft:cloud ~ ~1 ~ 0.5 0.5 0.5 0.05 60
+      force
+    - effect give %player% minecraft:strength 10 4 true
+    - effect give %player% minecraft:resistance 15 1 true
+    - effect give %player% minecraft:speed 10 1 true
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    - DELAYTICK 20
+    - execute at %player% run particle dust 0.16 0.76 0 1 ~ ~1 ~ 0.3 0.3 0.3 0 100 force
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    variablesModification: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes: {}

@@ -1,0 +1,145 @@
+name: '&#D3BB78Орленок'
+lore:
+- '&cПроклятье утраты'
+- ''
+- '&7Когда во второй руке:'
+- ' &9+1.7 Урон'
+- ' &9+30% Скорость'
+- ' &c-4 Максимальное здоровье'
+- ''
+- '&7При нажатии SHIFT:'
+- ' &9Прыгучесть XV &7(10 сек.)'
+- ' &9Скорость IV &7(15 сек.)'
+- ' &9Плавное падение X &7(13 сек.)'
+material: PLAYER_HEAD
+skullOwner: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTA5MTFiZmMxZjdjMWFjOTRkMTkzNGM1MzY1ZWMzZTZiNWRhNTJiNjk2MTkxNWZhMTZkZWI1M2UwMjRjMWEifX19
+glow: true
+disableStack: true
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: true
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+config_5: true
+config_update: true
+headValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTA5MTFiZmMxZjdjMWFjOTRkMTkzNGM1MzY1ZWMzZTZiNWRhNTJiNjk2MTkxNWZhMTZkZWI1M2UwMjRjMWEifX19
+disableEnchantGlide: false
+isDurabilityBasedOnUsage: false
+glider: false
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+enchantments:
+  enchantment0:
+    enchantment: Vanishing_curse
+    level: 1
+hiders:
+  hideEnchantments: true
+  hideUnbreakable: false
+  hideAttributes: true
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+  hideAdditionalTooltip: false
+  hideToolTip: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  locked-in-inventory: false
+variables: {}
+activators:
+  activator0:
+    name: '&eСпособность Орленка'
+    option: PLAYER_ENABLE_SNEAK
+    usageModification: 0
+    cancelEvent: false
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 120
+      cooldownMsg: '&#D3BB78Орленок &7» &fСпособность перезаряжается! &7Осталось: &e%time_M% мин. &e%time_S% сек.'
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - 40
+    playerCommands:
+    - effect give %player% minecraft:jump_boost 10 14 true
+    - effect give %player% minecraft:slow_falling 13 9 true
+    - effect give %player% minecraft:speed 15 3 true
+    - execute at %player% run playsound minecraft:entity.phantom.flap master %player% ~ ~ ~ 1 1.2
+    - execute at %player% run particle minecraft:cloud ~ ~1 ~ 0.5 0.3 0.5 0.1 30 force %player%
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    variablesModification: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 1
+  canAlwaysEat: false
+itemRarity:
+  enableRarity: false
+  rarity: COMMON
+equippableFeatures:
+  enable: false
+  slot: CHEST
+  enableSound: false
+  sound: ITEM_ARMOR_EQUIP_DIAMOND
+  damageableOnHurt: false
+  dispensable: true
+  swappable: true
+  allowedEntities:
+  - PLAYER
+  canBeSheared: false
+  enableShearingSound: false
+  shearingSound: ENTITY_SHEEP_SHEAR
+  equipOnInteract: false
+attributes:
+  attribute0:
+    attribute: ATTACK_DAMAGE
+    operation: ADD_NUMBER
+    amount: 1.7
+    slot: OFF_HAND
+    name: '&eОрленок - Урон'
+    uuid: 1556b0b5-d89f-4c51-af36-d39d3a3b4281
+  attribute1:
+    attribute: MOVEMENT_SPEED
+    operation: ADD_SCALAR
+    amount: 0.3
+    slot: OFF_HAND
+    name: '&eОрленок - Скорость'
+    uuid: 83e6f948-6586-46f4-9acb-7e743be5a5d1
+  attribute2:
+    attribute: MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: -4.0
+    slot: OFF_HAND
+    name: '&eОрленок - Здоровье'
+    uuid: 642d7c2b-6890-4f4f-bf89-1ff4b08c5d71

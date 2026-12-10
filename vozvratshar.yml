@@ -1,0 +1,318 @@
+# ==========================================
+# ВОЗВРАТНЫЙ ШАР
+# ExecutableItems 7.26.8.9
+# ==========================================
+
+# Имя или отображаемое имя
+name: '&#FF0000Возвратный шар'
+
+# Описание предмета
+lore:
+- '&cПроклятье утраты'
+- ''
+- '&7Когда находится во второй руке:'
+- '&c-1.5 Броня'
+- '&9+1.5 Урон'
+- '&9+0.2 Скорость атаки'
+- '&9+15% Скорость'
+- '&9+1 HP за удар'
+
+# Материал
+material: PLAYER_HEAD
+
+# Текстура головы
+skullOwner: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjE3MDg1NzRlN2U5YTZhNzZjOWFhODIxNDc5N2IxYWMzODk1MDY4OWVmOWNkZGExOGQ1MDM2MjM5OGI2MTAxZCJ9fX0=
+
+# Эффект свечения
+glow: true
+
+# Нельзя стакать
+disableStack: true
+
+# Сохранять стандартные атрибуты
+keepDefaultAttributes: false
+
+# Для нового предмета
+ignoreKeepDefaultAttributesFeature: true
+
+# Сохранять предмет при смерти
+keepItemOnDeath: false
+
+# Только владелец
+canBeUsedOnlyByTheOwner: false
+
+# Отменять событие если не владелец
+cancelEventIfNotOwner: false
+
+# Черный список активаторов владельца
+onlyOwnerBlackListedActivators: []
+
+# Хранить информацию о предмете
+storeItemInfo: false
+
+# Неразрушимый
+unbreakable: false
+
+# Отменять событие без прав
+cancelEventIfNoPermission: false
+
+# Разрешенные миры
+whitelistedWorlds: []
+
+config_5: true
+config_update: true
+
+headValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQzNmMzMjkxZmUwMmQxNDJjNGFmMjhkZjJmNTViYjAzOTdlMTk4NTU0ZTgzNDU5OTBkYmJjZDRjMTQwMzE2YiJ9fX0=
+
+# Эффект зачарованного свечения
+disableEnchantGlide: false
+
+# Прочность на основе использования
+isDurabilityBasedOnUsage: false
+
+# Планер
+glider: false
+
+# Использования
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+
+# Настройки выпадения
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+
+# Зачарования
+enchantments:
+  enchantment0:
+    enchantment: Vanishing_curse
+    level: 1
+
+# Скрытие информации
+hiders:
+  hideEnchantments: true
+  hideUnbreakable: false
+  hideAttributes: true
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+  hideAdditionalTooltip: false
+  hideToolTip: false
+
+# Выдача при первом входе
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+
+# Ограничения
+restrictions:
+  locked-in-inventory: false
+
+# Переменные
+variables:
+  var0:
+    variableName: var
+    type: STRING
+    isRefreshableClean: false
+    refreshTagDoNotEdit: ''
+
+# ==========================================
+# АКТИВАТОРЫ
+# ==========================================
+activators:
+
+  # ========================================
+  # УДАР ПО ИГРОКУ
+  # ========================================
+  activator0:
+
+    name: '&#00B7FFВозврат здоровья'
+    option: PLAYER_HIT_PLAYER
+
+    usageModification: 0
+
+    # Не отменяем обычный удар
+    cancelEvent: false
+
+    noActivatorRunIfTheEventIsCancelled: false
+
+    autoUpdateItem: false
+
+    # Без перезарядки
+    cooldownFeatures:
+      cooldown: 0
+      pausePlaceholdersConditions: {}
+
+    # Глобальная перезарядка
+    globalCooldownFeatures:
+      cooldown: 0
+
+    otherEICooldowns: {}
+
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+
+    # Только вторая рука
+    detailedSlots:
+    - 40
+
+    # Восстановление 1 HP
+    playerCommands:
+    - 'REGAIN_HEALTH 2'
+
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+
+    detailedDamageCauses: []
+    detailedEntities: []
+
+    entityCommands: {}
+    entityConditions: {}
+
+    variablesModification: {}
+
+  # ========================================
+  # УДАР ПО СУЩЕСТВУ
+  # ========================================
+  activator1:
+
+    name: '&#00B7FFВозврат здоровья'
+    option: PLAYER_HIT_ENTITY
+
+    usageModification: 0
+
+    cancelEvent: false
+
+    noActivatorRunIfTheEventIsCancelled: false
+
+    autoUpdateItem: false
+
+    cooldownFeatures:
+      cooldown: 0
+      pausePlaceholdersConditions: {}
+
+    globalCooldownFeatures:
+      cooldown: 0
+
+    otherEICooldowns: {}
+
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+
+    # Только вторая рука
+    detailedSlots:
+    - 40
+
+    # Восстанавливаем 1 HP
+    playerCommands:
+    - 'REGAIN_HEALTH 1'
+
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+
+    detailedDamageCauses: []
+    detailedEntities: []
+
+    entityCommands: {}
+    entityConditions: {}
+
+    variablesModification: {}
+
+# ==========================================
+# УСЛОВИЯ ОТОБРАЖЕНИЯ
+# ==========================================
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+
+# ==========================================
+# ЕДА
+# ==========================================
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 1
+  canAlwaysEat: false
+
+# ==========================================
+# РЕДКОСТЬ
+# ==========================================
+itemRarity:
+  enableRarity: false
+  rarity: COMMON
+
+# ==========================================
+# ЭКИПИРОВКА
+# ==========================================
+equippableFeatures:
+  enable: false
+  slot: CHEST
+  enableSound: false
+  sound: ITEM_ARMOR_EQUIP_DIAMOND
+  damageableOnHurt: false
+  dispensable: true
+  swappable: true
+  allowedEntities:
+  - PLAYER
+  canBeSheared: false
+  enableShearingSound: false
+  shearingSound: ENTITY_SHEEP_SHEAR
+  equipOnInteract: false
+
+# ==========================================
+# АТРИБУТЫ
+# ==========================================
+attributes:
+
+  # -1.5 Броня
+  attribute0:
+    attribute: ARMOR
+    operation: ADD_NUMBER
+    amount: -1.5
+    slot: OFF_HAND
+    name: '&#00B7FFВозвратный шар - Броня'
+    uuid: 1556b0b5-d89f-4c51-af36-d39d3a3b4271
+
+  # +1.5 Урон
+  attribute1:
+    attribute: ATTACK_DAMAGE
+    operation: ADD_NUMBER
+    amount: 1.5
+    slot: OFF_HAND
+    name: '&#00B7FFВозвратный шар - Урон'
+    uuid: 83e6f948-6586-46f4-9acb-7e743be4a5d6
+
+  # +0.2 Скорость атаки
+  attribute2:
+    attribute: ATTACK_SPEED
+    operation: ADD_NUMBER
+    amount: 0.2
+    slot: OFF_HAND
+    name: '&#00B7FFВозвратный шар - Скорость атаки'
+    uuid: 642d7c2b-6890-4fef-bf89-1ff4b08c5de8
+
+  # +15% Скорость
+  attribute3:
+    attribute: MOVEMENT_SPEED
+    operation: ADD_SCALAR
+    amount: 0.15
+    slot: OFF_HAND
+    name: '&#00B7FFВозвратный шар - Скорость'
+    uuid: 6032f444-f93a-4b0e-b2b5-fc52f7500ca3

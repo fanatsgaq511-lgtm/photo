@@ -1,0 +1,297 @@
+# Имя или отображаемое имя
+name: '&#54E22DГолова Яда'
+# Описание предмета
+lore:
+- '&7Защита IV'
+- '&cПроклятье утраты'
+- ''
+- '&7Когда надето на голову (шлем):'
+- '&9+3 Твердость брони'
+- '&9+15% Скорость'
+- '&9+6 Максимальное здоровье'
+- '&9+2.5 Броня'
+- '&cОтравление II (∞)'
+# Материал
+material: PLAYER_HEAD
+skullOwner: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTI1NzViYzk0NzY0OGI3ZmU2OGYxYjYyM2ZlYjdmNzcyODZmOTZhMTc5ODk1ZDcyZDI3MThmOTRiODljNjMifX19
+# Эффект свечения предмета
+glow: true
+# Отключить стакирование предметов?
+disableStack: true
+# Сохранять стандартные атрибуты
+# Только для 1.19+
+keepDefaultAttributes: false
+# Для нового предмета ОСТАВЬТЕ FALSE
+# В противном случае можете оставить true
+# Если хотите обновить старые предметы поставьте FALSE
+# Но будьте осторожны, теги предмета могут измениться
+# Это может повлиять на торговцев или рецепты крафта
+# Только для 1.19+
+ignoreKeepDefaultAttributesFeature: true
+# Сохранять предмет при смерти?
+keepItemOnDeath: false
+# Может использоваться только владельцем
+# ⚠ Требуется Store item info на true
+canBeUsedOnlyByTheOwner: false
+# Отменить событие если не владелец
+cancelEventIfNotOwner: false
+# Черный список активаторов
+# (могут использоваться всеми, даже если
+# функция только для владельца включена)
+onlyOwnerBlackListedActivators: []
+# Хранить информацию о предмете?
+# Хранит такую информацию как владелец
+storeItemInfo: false
+# Предмет неразрушимый?
+unbreakable: false
+# Отменить событие если у игрока нет прав
+cancelEventIfNoPermission: false
+# Функции разрешенных миров
+whitelistedWorlds: []
+
+config_5: true
+config_update: true
+
+headValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTI1NzViYzk0NzY0OGI3ZmU2OGYxYjYyM2ZlYjdmNzcyODZmOTZhMTc5ODk1ZDcyZDI3MThmOTRiODljNjMifX19
+# Отключить эффект скольжения зачарования
+disableEnchantGlide: false
+# Функция прочности
+# будет игнорироваться, и использование
+# будет использоваться как прочность
+isDurabilityBasedOnUsage: false
+# Планер
+glider: false
+# Функции использования
+# Увеличьте или уменьшите это значение
+# UsageModification в ваших активаторах
+usageFeatures:
+  # Использование предмета
+  # -1 = Бесконечно
+  # Увеличить или Уменьшить это использование с
+  # UsageModification в ваших активаторах
+  usage: 1
+  # Очищаемое при обновлении
+  isRefreshableClean: true
+  # Лимит использования предмета
+  # Использование не может быть увеличено выше этого значения
+  usageLimit: -1
+# Настройки выпадения
+dropFeatures:
+  # Свечение при выпадении
+  glowDrop: false
+  # Цвет свечения
+  glowDropColor: WHITE
+  # Показывать пользовательское имя над предметом
+  displayNameDrop: false
+# Зачарования предмета
+enchantments:
+  enchantment0:
+    enchantment: Protection
+    # Уровень зачарования
+    level: 4
+  enchantment1:
+    enchantment: Vanishing_curse
+    # Уровень зачарования
+    level: 1
+# Функции скрытия
+# Можно скрыть:
+# Атрибуты, Зачарования, ...
+hiders:
+  # Скрыть зачарования
+  hideEnchantments: true
+  # Скрыть неразрушимость
+  hideUnbreakable: false
+  # Скрыть атрибуты
+  hideAttributes: true
+  # Скрыть использование
+  hideUsage: true
+  # Скрыть разрушения
+  hideDestroys: false
+  # Скрыть размещение
+  hidePlacedOn: false
+  # Скрыть краску
+  hideDye: false
+  # Скрыть отделку брони
+  hideArmorTrim: false
+  # Скрыть дополнительную подсказку
+  hideAdditionalTooltip: false
+  # Скрыть подсказку
+  hideToolTip: false
+# Функции выдачи при первом входе
+giveFirstJoinFeatures:
+  # Включить функцию
+  giveFirstJoin: false
+  # Количество для выдачи
+  giveFirstJoinAmount: 1
+  # Слот от 0 до 8 включительно
+  giveFirstJoinSlot: 0
+# Функции ограничений
+restrictions:
+  # Предмет нельзя
+  # переместить из инвентаря
+  locked-in-inventory: false
+# Переменные
+# Используются для хранения данных как убийства/смерти ...
+variables:
+  var0:
+    variableName: var
+    type: STRING
+    # Очищаемое при обновлении
+    isRefreshableClean: false
+    # Теги обновления
+    refreshTagDoNotEdit: ''
+# Активаторы / триггеры
+activators:
+  activator0:
+    # Имя или отображаемое имя
+    name: '&eЯдовитый эффект'
+    option: LOOP
+    # Изменение использования
+    usageModification: 0
+    # Отмена ванильного события
+    cancelEvent: false
+    # Если другой плагин отменяет событие, которое
+    # запускает активатор, и вы включили эту функцию
+    # активатор не будет активирован
+    noActivatorRunIfTheEventIsCancelled: false
+    # Автоматически обновлять предмет
+    autoUpdateItem: false
+    # Перезарядка
+    cooldownFeatures:
+      # Время перезарядки
+      cooldown: 0
+      # Условия плейсхолдеров для приостановки перезарядки
+      pausePlaceholdersConditions: {}
+    # Глобальная перезарядка
+    # (Для ВСЕХ игроков и существ)
+    globalCooldownFeatures:
+      # Время перезарядки
+      cooldown: 0
+    # Добавить перезарядку
+    # другому EI
+    otherEICooldowns: {}
+    # Требуемые предметы
+    requiredItems: {}
+    # Требуемые исполняемые предметы
+    requiredExecutableItems: {}
+    # Требуемые магии
+    # (из EcoSkills)
+    requiredMagics: {}
+    # Слоты, где будет
+    # работать активатор
+    detailedSlots:
+    - 39
+    playerCommands:
+    - effect give %player% minecraft:poison 3 1 true
+    #
+    playerConditions: {}
+    #
+    worldConditions: {}
+    #
+    itemConditions: {}
+    #
+    customConditions: {}
+    # Условия плейсхолдеров
+    placeholdersConditions: {}
+    # Задержка между активациями
+    # Мин: 5 тиков
+    delay: 1
+    # Задержка указана в тиках?
+    delayInTick: false
+    # Часть для изменения переменных
+    variablesModification: {}
+# Отображать условия в описании
+displayConditions:
+  #
+  playerConditions: {}
+  #
+  worldConditions: {}
+  #
+  itemConditions: {}
+  # Условия плейсхолдеров
+  placeholdersConditions: {}
+  # Включить или отключить эту функцию
+  enableFeature: false
+# Настройки еды
+foodFeatures:
+  # Является ли еда мясом?
+  isMeat: false
+  # Питательность еды
+  nutrition: 1
+  # Насыщение от еды
+  saturation: 1
+  # Может ли игрок всегда есть эту еду?
+  canAlwaysEat: false
+# Редкость предмета
+itemRarity:
+  # Включить или отключить функцию редкости
+  enableRarity: false
+  # Редкость предмета
+  rarity: COMMON
+# Настройки экипировки
+equippableFeatures:
+  # Enable this features
+  enable: false
+  # Слот
+  slot: CHEST
+  # Включить звук
+  enableSound: false
+  # Звук
+  sound: ITEM_ARMOR_EQUIP_DIAMOND
+  # Предмет будет получать урон когда игрок получает урон
+  damageableOnHurt: false
+  # Предмет можно раздавать
+  dispensable: true
+  # Предмет можно обменивать
+  swappable: true
+  # Разрешенные существа
+  allowedEntities:
+  - PLAYER
+  # If the item can be sheared off the
+  # entity wearing it (e.g. with shears)
+  canBeSheared: false
+  # Enable the sound played when sheared
+  enableShearingSound: false
+  # The sound played when the item is sheared
+  shearingSound: ENTITY_SHEEP_SHEAR
+  # Equip the item on the entity by
+  # right-clicking it (e.g. like a saddle)
+  equipOnInteract: false
+# Атрибуты
+attributes:
+  attribute0:
+    attribute: ARMOR_TOUGHNESS
+    operation: ADD_NUMBER
+    amount: 3.0
+    # Слот
+    slot: HEAD
+    # Имя или отображаемое имя
+    name: '&eГолова Яда - Твердость брони'
+    uuid: 1556b0b5-d89f-4c51-af36-d39d3a3b4271
+  attribute1:
+    attribute: MOVEMENT_SPEED
+    operation: ADD_SCALAR
+    amount: 0.15
+    # Слот
+    slot: HEAD
+    # Имя или отображаемое имя
+    name: '&eГолова Яда - Скорость'
+    uuid: 83e6f948-6586-46f4-9acb-7e743be4a5d6
+  attribute2:
+    attribute: MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: 6.0
+    # Слот
+    slot: HEAD
+    # Имя или отображаемое имя
+    name: '&eГолова Яда - Здоровье'
+    uuid: 642d7c2b-6890-4fef-bf89-1ff4b08c5de8
+  attribute3:
+    attribute: ARMOR
+    operation: ADD_NUMBER
+    amount: 2.5
+    # Слот
+    slot: HEAD
+    # Имя или отображаемое имя
+    name: '&eDefault name'
+    uuid: 6032f444-f93a-4b0e-b2b5-fc52f7500ca3

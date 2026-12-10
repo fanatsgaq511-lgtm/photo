@@ -1,0 +1,206 @@
+name: '&#3E008AГолова Эндермена'
+lore:
+- ''
+- '&7Когда во второй руке:'
+- ' &9+8 Максимальное здоровье'
+- ' &9+13% Скорость'
+- ' &9+15% Скорость атаки'
+- ' &9Ночное зрение II &7(∞)'
+- ''
+- '&7При нажатии SHIFT:'
+- ' &7Телепортирует в случайную точку'
+- ' &7в радиусе &512 &7блоков'
+- ''
+- '&7При контакте с водой:'
+- ' &cПолучает урон'
+material: PLAYER_HEAD
+skullOwner: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODAyYTQ4NWZjZWEzZmUzNzFkZGY3NmU0NTBlNjM1OWQxOWQ3YTJhNmJhNWEwNTI3MWRkMzAzODdjZGY5Yjg0MiJ9fX0=
+glow: true
+disableStack: true
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: true
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+config_5: true
+config_update: true
+headValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODAyYTQ4NWZjZWEzZmUzNzFkZGY3NmU0NTBlNjM1OWQxOWQ3YTJhNmJhNWEwNTI3MWRkMzAzODdjZGY5Yjg0MiJ9fX0=
+disableEnchantGlide: false
+isDurabilityBasedOnUsage: false
+glider: false
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+enchantments:
+  enchantment0:
+    enchantment: Vanishing_curse
+    level: 1
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: true
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+  hideAdditionalTooltip: false
+  hideToolTip: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  locked-in-inventory: false
+variables: {}
+activators:
+  activator0:
+    name: '&5Ночное зрение II'
+    option: LOOP
+    usageModification: 0
+    cancelEvent: false
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 0
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - 40
+    playerCommands:
+    - effect give %player% minecraft:night_vision 20 1 true
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    delay: 20
+    delayInTick: true
+    variablesModification: {}
+  activator1:
+    name: '&5Телепортация Эндермена'
+    option: PLAYER_ENABLE_SNEAK
+    usageModification: 0
+    cancelEvent: false
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 120
+      cooldownMsg: '&#3E008AГолова Эндермена &7» &fТелепортация недоступна! &7Перезарядка: &5%time_M% мин. &5%time_S% сек.'
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - 40
+    playerCommands:
+    - execute at %player% run playsound minecraft:entity.enderman.teleport master %player% ~ ~ ~ 1 1
+    - execute at %player% run particle minecraft:portal ~ ~1 ~ 0.6 1 0.6 0.2 100 force %player%
+    - execute at %player% run spreadplayers ~ ~ 1 12 false %player%
+    - execute at %player% run playsound minecraft:entity.enderman.teleport master %player% ~ ~ ~ 1 1
+    - execute at %player% run particle minecraft:portal ~ ~1 ~ 0.6 1 0.6 0.2 100 force %player%
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    variablesModification: {}
+  activator2:
+    name: '&5Уязвимость к воде'
+    option: LOOP
+    usageModification: 0
+    cancelEvent: false
+    noActivatorRunIfTheEventIsCancelled: false
+    autoUpdateItem: false
+    cooldownFeatures:
+      cooldown: 0
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - 40
+    playerCommands:
+    - execute at %player% if block ~ ~ ~ minecraft:water run damage %player% 1 drown
+    - execute at %player% if block ~ ~-1 ~ minecraft:water run damage %player% 1 drown
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions: {}
+    placeholdersConditions: {}
+    delay: 20
+    delayInTick: true
+    variablesModification: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 1
+  canAlwaysEat: false
+itemRarity:
+  enableRarity: false
+  rarity: COMMON
+equippableFeatures:
+  enable: false
+  slot: CHEST
+  enableSound: false
+  sound: ITEM_ARMOR_EQUIP_DIAMOND
+  damageableOnHurt: false
+  dispensable: true
+  swappable: true
+  allowedEntities:
+  - PLAYER
+  canBeSheared: false
+  enableShearingSound: false
+  canBeSheared: false
+  enableShearingSound: false
+  shearingSound: ENTITY_SHEEP_SHEAR
+  equipOnInteract: false
+attributes:
+  attribute0:
+    attribute: MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: 8.0
+    slot: OFF_HAND
+    name: '&5Эндермен - Здоровье'
+    uuid: 1556b0b5-d89f-4c51-af36-d39d3a3b4281
+  attribute1:
+    attribute: MOVEMENT_SPEED
+    operation: ADD_SCALAR
+    amount: 0.13
+    slot: OFF_HAND
+    name: '&5Эндермен - Скорость'
+    uuid: 83e6f948-6586-46f4-9acb-7e743be4a5d1
+  attribute2:
+    attribute: ATTACK_SPEED
+    operation: ADD_SCALAR
+    amount: 0.15
+    slot: OFF_HAND
+    name: '&5Эндермен - Скорость атаки'
+    uuid: 642d7c2b-6890-4f4f-bf89-1ff4b08c5d71
